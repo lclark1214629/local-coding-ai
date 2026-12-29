@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Household AI volunteer</title>
+  <style>
+    :root{color-scheme:dark}body{margin:0;background:#10151d;color:#edf2f8;font:16px/1.55 system-ui,sans-serif}
+    main{max-width:650px;margin:45px auto;padding:24px;background:#171f2a;border:1px solid #293443;border-radius:16px}
+    h1{line-height:1.15}p{color:#bcc9d8}button,select{font:inherit;border-radius:9px;padding:10px 15px;margin:5px 4px 5px 0}
+    button{cursor:pointer;background:#70b3ff;color:#10151d;border:0;font-weight:650}button:disabled{opacity:.5;cursor:default}
+    select{background:#202a36;color:#edf2f8;border:1px solid #394655}#status{padding:12px;background:#202a36;border-radius:9px}
+    @media(max-width:700px){main{margin:12px;padding:18px}}
+  </style>
+</head>
+<body><main>
+  <h1>Household AI volunteer</h1>
+  <p>Choose whether to help prepare public Wikipedia examples for the local AI. Your browser uses CPU and memory to shorten articles into training examples.</p>
+  <label for="budget">Maximum estimated text batch</label>
+  <select id="budget"><option value="8">8 MB</option><option value="16" selected>16 MB</option><option value="32">32 MB</option><option value="64">64 MB</option></select>
+  <div><button id="start">Start helping</button><button id="stop" disabled>Stop helping</button></div>
+  <p id="status" aria-live="polite">Off</p>
+  <p>Helping is voluntary. Stop at any time or close this page. Browser memory use may exceed the text-batch estimate. This page cannot lend raw RAM to another computer.</p>
+  <p>Only public article text is shared here. Private chats and personal library notes are excluded.</p>
+</main><script src="/volunteer.js"></script></body></html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17332c"><title>Local Coding AI</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="productivity.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="evolution.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="brand"><div class="brand-mark" data-icon="mark" aria-hidden="true"></div><div><strong>Local Coding AI</strong><span>Workspace studio</span></div></div>
+    <nav aria-label="Main navigation"><div class="nav-group"><p class="nav-label">Workspace</p><button class="tab active" data-panel="chat" aria-current="page"><span class="nav-icon" data-icon="chat" aria-hidden="true"></span><span>Chat</span></button><button class="tab" data-panel="productivity"><span class="nav-icon" data-icon="plan" aria-hidden="true"></span><span>Productivity</span></button><button class="tab" data-panel="workshop"><span class="nav-icon" data-icon="code" aria-hidden="true"></span><span>Code &amp; 3D</span></button><button class="tab" data-panel="tools"><span class="nav-icon" data-icon="tools" aria-hidden="true"></span><span>Tools</span></button><button class="tab" data-panel="library"><span class="nav-icon" data-icon="book" aria-hidden="true"></span><span>Library</span></button></div><details class="nav-group nav-fold"><summary>Research</summary><div><button class="tab" data-panel="wikipedia"><span class="nav-icon" data-icon="globe" aria-hidden="true"></span><span>Wikipedia</span></button><button class="tab" data-panel="corpus"><span class="nav-icon" data-icon="layers" aria-hidden="true"></span><span>Online collection</span></button></div></details><details class="nav-group nav-fold"><summary>Experiments</summary><div><button class="tab" data-panel="roundtable"><span class="nav-icon" data-icon="users" aria-hidden="true"></span><span>Round table</span></button><button class="tab" data-panel="selftalk"><span class="nav-icon" data-icon="repeat" aria-hidden="true"></span><span>Self-talk</span></button><button class="tab" data-panel="prompts"><span class="nav-icon" data-icon="spark" aria-hidden="true"></span><span>Prompt lab</span></button><button class="tab" data-panel="bots"><span class="nav-icon" data-icon="bot" aria-hidden="true"></span><span>Bot builder</span></button></div></details><details class="nav-group nav-fold"><summary>Manage</summary><div><button class="tab" data-panel="learning"><span class="nav-icon" data-icon="activity" aria-hidden="true"></span><span>Learning mode</span></button><button class="tab" data-panel="models"><span class="nav-icon" data-icon="boxes" aria-hidden="true"></span><span>Models & training</span></button><button class="tab" data-panel="alignment"><span class="nav-icon" data-icon="sliders" aria-hidden="true"></span><span>Alignment</span></button><button class="tab" data-panel="household"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span>Household page</span></button><button class="tab" data-panel="about"><span class="nav-icon" data-icon="info" aria-hidden="true"></span><span>About & backup</span></button></div></details></nav>
+    <div class="sidebar-footer"><div class="sidebar-footer-icon" data-icon="drive" aria-hidden="true"></div><div><strong>Local workspace</strong><span><b id="docCount">0</b> references · <b id="baseParamCount">494M</b> parameters</span></div></div>
+  </aside>
+  <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation" hidden></button>
+  <main class="workspace">
+    <header class="topbar"><div class="breadcrumb"><button id="menuToggle" class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button><span class="crumb-root">Workspace</span><span class="crumb-divider">/</span><strong id="currentPage">Chat</strong></div><div class="model-pill"><span class="status-dot"></span><span class="model-label">Qwen</span><span class="pill-divider"></span><span id="baseStatusShort">Checking</span></div></header>
+    <div class="workspace-body">
+    <div id="memoryNotice" class="load-notice" role="status" hidden></div>
+    <div id="selfBanner" class="self-banner" hidden><span id="selfBannerText">Self-talk running</span><button id="selfQuickStop" class="secondary">Stop self-talk</button></div>
+    <div id="learningBanner" class="self-banner" hidden><span id="learningBannerText">Learning running</span><button id="learningQuickStop" class="secondary">Stop learning</button></div>
+    <section class="panel active" id="chat">
+      <div class="chat-head"><div><h2>Chat workspace</h2><p>Talk with Qwen and your local coding library.</p></div><button id="clearChat" class="quiet">Clear chat</button></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="agentPanel" class="agent-panel" hidden>
+        <div class="agent-heading"><strong>Tool session</strong><button id="agentStop" type="button" class="secondary">Stop</button><button id="agentDismiss" type="button" class="quiet" hidden>Dismiss</button></div>
+        <p id="agentStatus" class="hint" aria-live="polite"></p>
+        <div id="agentLog"></div>
+        <div id="agentApproval" hidden><p id="agentRequest"></p><button id="agentAllow" type="button" class="primary">Allow</button> <button id="agentDeny" type="button" class="secondary">Decline</button></div>
+      </div>
+      <form id="chatForm"><textarea id="prompt" rows="2" placeholder="Ask a coding question or use a tool…" required></textarea><button id="voiceInput" class="secondary" type="button" title="Voice input">🎙 Voice</button><button class="primary" type="submit">Send</button></form>
+      <label class="check-label"><input id="agentMode" type="checkbox"> Plan &amp; use tools with Qwen</label>
+      <details class="chat-options"><summary>Chat settings &amp; tips</summary>
+      <details class="voice-settings"><summary>Voice settings</summary>
+      <label class="check-label"><input id="speakReplies" type="checkbox"> Speak replies using a local system voice</label>
+      <label class="check-label"><input id="voiceAutoSend" type="checkbox"> Send recognized speech automatically</label>
+      <label class="check-label"><input id="onlineVoice" type="checkbox"> Allow browser speech service for microphone input</label>
+      <p id="voiceStatus" class="hint" aria-live="polite"></p></details>
+      <label class="check-label"><input id="liveChat" type="checkbox"> Search Wikipedia live and save matching articles when I send a question</label>
+      <p class="hint">When enabled, your question is sent to Wikipedia. Leave it off for private conversations.</p>
+      <p class="hint">Chat uses recent messages and matching references. The small local model can make mistakes. Type <code>/makebot name | purpose</code> to create a supported bot. Check linked sources before relying on an answer.</p></details><p id="chatActivity" class="hint" aria-live="polite"></p><p id="localModelHint" class="hint">Start the app with start-local-ai.bat to enable the local model.</p>
+    </section>
+    <section class="panel" id="library">
+      <h2>Your coding library</h2><p class="sub">A starter shelf of official reference links, plus notes you add. Add text you have permission to use.</p>
+      <form id="addForm" class="add-form"><input id="title" placeholder="Reference title" required><input id="source" placeholder="Source URL (optional)"><textarea id="body" rows="4" placeholder="Paste your own notes or a short excerpt…" required></textarea><button class="primary">Add to library</button></form>
+      <div id="libraryList" class="library-list"></div>
+    </section>
+    <section class="panel" id="wikipedia">
+      <h2>Wikipedia research</h2><p class="sub">Search Wikipedia’s live index, review results, and add selected article excerpts to your local library. Internet requests happen only when you search here or use the Wikipedia tool.</p>
+      <form id="wikiForm" class="add-form"><input id="wikiQuery" placeholder="Search Wikipedia (e.g. Python programming language)" required><button class="primary">Search Wikipedia</button></form>
+      <p id="wikiStatus" class="hint" aria-live="polite">Not connected until you search.</p><div id="wikiResults" class="wiki-results"></div><button id="addWikiSelected" class="primary" disabled>Add selected excerpts to library</button>
+      <p class="callout">This uses the <a href="https://www.mediawiki.org/wiki/API:Search" target="_blank" rel="noreferrer">MediaWiki search API</a> to find pages from Wikipedia’s full English index; it does not download or train on every page. For offline access to all English articles, Wikimedia’s December 2026 article dump is about 25 GB compressed and needs separate parsing and indexing. See <a href="https://meta.wikimedia.org/wiki/Data_dumps/Dumps_sizes_and_growth" target="_blank" rel="noreferrer">Wikimedia dump size information</a>. Wikipedia text is CC BY-SA; imported excerpts keep article links and attribution.</p>
+    </section>
+    <section class="panel" id="corpus">
+      <h2>Online coding collection</h2>
+      <p class="sub">Download attributed Wikipedia introductions into the local search and training database on this drive. Chat searches the saved collection automatically.</p>
+      <p id="corpusCount" class="callout" aria-live="polite">Checking collection…</p>
+      <div class="model-card"><h3>Build the coding collection</h3><p>Fetch up to 100 articles from each of ten programming and machine-learning categories. Existing articles are updated.</p><button id="collectPreset" class="primary">Download coding collection</button></div>
+      <form id="collectForm" class="add-form"><label for="collectTopics">Extra Wikipedia search terms, one per line</label><textarea id="collectTopics" rows="4" required placeholder="Python functions&#10;Graph algorithms"></textarea><label for="collectLimit">Articles per term</label><select id="collectLimit"><option>10</option><option selected>50</option><option>100</option></select><button class="primary">Download these topics</button></form>
+      <p class="hint">Downloads contact Wikipedia with the terms above. Article links and CC BY-SA attribution are retained. Training uses the saved extracts when enabled.</p><p id="corpusStatus" class="hint" aria-live="polite"></p>
+      <form id="collectionSearchForm" class="add-form"><label for="collectionQuery">Search the downloaded collection</label><input id="collectionQuery" required placeholder="Search local articles"><button class="secondary">Search locally</button></form>
+      <div id="collectionResults" class="library-list"></div>
+    </section>
+    <section class="panel" id="roundtable">
+      <h2>Seven-person round table</h2><p class="sub">Seven roles take turns using the same local model. Each sees recent speakers. The discussion continues until stopped. Recent turns are saved as AI-generated notes.</p>
+      <form id="roundForm" class="add-form"><label for="roundTopic">Discussion topic</label><textarea id="roundTopic" rows="3" placeholder="How should we design a study planner?" required></textarea><div class="actions"><button id="roundStart" class="primary">Start discussion</button><button id="roundStop" type="button" class="secondary" disabled>Stop</button></div></form>
+      <p id="roundStatus" class="hint" aria-live="polite"></p><div id="roundResults" class="library-list"></div>
+    </section>
+    <section class="panel" id="selftalk">
+      <h2>Self-talk</h2>
+      <p class="sub">Two local model roles plan and review continuously until you stop them.</p>
+      <form id="selfForm" class="add-form">
+        <label for="selfTopic">Goal</label>
+        <textarea id="selfTopic" rows="3" maxlength="1000" placeholder="Improve the workspace layout and create useful study tools." required></textarea>
+        <label class="check-label"><input id="selfLab" type="checkbox"> Enable workspace lab</label>
+        <div id="selfLabOptions" class="lab-options" hidden>
+          <p class="hint">The planner chooses from enabled actions. Code changes and new tools wait for your review.</p>
+          <div class="lab-checks">
+            <label class="check-label"><input type="checkbox" name="labAction" value="improve" checked> Propose UI code changes</label>
+            <label class="check-label"><input type="checkbox" name="labAction" value="make_tool" checked> Create reusable tools</label>
+            <label class="check-label"><input type="checkbox" name="labAction" value="sub_ai" checked> Ask a reviewer role</label>
+            <label class="check-label"><input type="checkbox" name="labAction" value="use_tool" checked> Use local tools</label>
+          </div>
+          <label for="labTarget">UI file to improve</label>
+          <select id="labTarget"><option>polish.css</option><option>productivity.css</option><option>studio.css</option><option>polish.js</option><option>productivity.js</option></select>
+          <label class="check-label"><input id="labLearn" type="checkbox"> Save practice notes to the library when stopped</label>
+          <label class="check-label"><input id="labTrain" type="checkbox" disabled> Train replacement adapters from practice notes</label>
+          <p class="hint">Optional training uses a one-minute batch after four notes, plus library references. Candidates require your approval to activate. Training uses extra RAM.</p>
+        </div>
+        <label class="check-label"><input id="selfSaver" type="checkbox" checked> Use a moving, dim screen saver after 60 seconds of inactivity</label>
+        <div class="actions"><button id="selfStart" class="primary">Start self-talk</button><button id="selfStop" type="button" class="secondary" disabled>Stop</button><button id="selfSaverNow" type="button" class="secondary" disabled>Show screen saver</button></div>
+      </form>
+      <p id="selfStatus" class="hint" aria-live="polite">Off</p>
+      <details class="panel-fold" id="labReview"><summary>Review changes &amp; tools <span id="labPending"></span></summary>
+        <p class="hint">Inspect each proposal before approving it. Applied UI changes can be rolled back here.</p>
+        <button id="labRefresh" type="button" class="secondary">Refresh proposals</button>
+        <p id="labStatus" class="hint" aria-live="polite"></p><div id="labProposals"></div>
+      </details>
+      <details class="panel-fold"><summary>Recent turns</summary><div id="selfTurns" class="library-list"></div></details>
+      <p class="hint">Self-talk requests that Windows stay awake. The screen saver covers this browser tab while it is visible.</p>
+    </section>
+    <section class="panel" id="learning">
+      <h2>Continuous learning</h2>
+      <p class="sub">Train successive replacement adapters until you stop. Each cycle continues from the previous saved replacement. Chat keeps using the active model until you choose to promote one.</p>
+      <form id="learningForm" class="add-form">
+        <label for="learningMinutes">Time per training cycle</label><select id="learningMinutes"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select>
+        <label class="check-label"><input type="checkbox" id="learningCorpus" checked> Include downloaded and household-prepared examples</label>
+        <label class="check-label"><input type="checkbox" id="blackPage" checked> Black out this webpage during learning</label>
+        <label class="check-label"><input type="checkbox" id="blankScreen" checked> Turn the display off 15 seconds after starting</label>
+        <button id="learningStart" class="primary">Start continuous learning</button>
+      </form>
+      <p id="learningStatus" class="hint" aria-live="polite">Off</p>
+      <p class="callout">Move the mouse or press a key to reveal the stop controls on the black page. Windows is asked to stay awake during learning. Closing the lid, shutting down, or a power policy can still interrupt training. Chat may wait while a cycle trains.</p>
+      <div class="model-card"><h3>Review saved replacements</h3><select id="savedCandidate"></select> <button id="selectCandidate" class="secondary">Select for review</button><p id="savedCandidateStatus" class="hint">Select a replacement, then activate it in Models &amp; training if you approve.</p></div>
+    </section>
+    <section class="panel" id="prompts">
+      <h2>Training prompt lab</h2><p class="sub">Ask the base model to draft questions from a public reference. Review and edit the question and answer before adding them to training.</p>
+      <form id="promptLabForm" class="add-form"><label for="promptTopic">Topic</label><input id="promptTopic" required placeholder="Python lists">
+        <label for="promptCount">Number of drafts</label><select id="promptCount"><option>1</option><option selected>3</option><option>5</option></select>
+        <button class="primary">Generate drafts</button></form>
+      <p id="promptLabStatus" class="hint" aria-live="polite"></p><div id="promptDrafts" class="library-list"></div>
+      <button id="approvePrompts" class="primary" disabled>Add reviewed examples to training</button>
+      <h3>Approved examples</h3><div id="approvedPrompts" class="library-list"></div>
+    </section>
+    <section class="panel" id="household">
+      <h2>Household volunteer page</h2>
+      <p class="sub">People on your household network can open this page and choose to use their browser’s memory and CPU to prepare public Wikipedia examples for training.</p>
+      <div id="volunteerLinks" class="library-list"></div>
+      <p id="volunteerStatus" class="hint" aria-live="polite"></p>
+      <p class="callout">The volunteer page does not receive your private chats or library notes. Browsers cannot lend raw RAM to this PC. Prepared examples are available to later training cycles.</p>
+    </section>
+    <section class="panel" id="bots">
+      <h2>Bot builder</h2><p class="sub">Describe a bot and create its runnable files on this drive. Choose a template or let the builder match your description.</p>
+      <form id="botForm" class="add-form"><input id="botName" placeholder="Bot name" required><textarea id="botDescription" rows="3" placeholder="What should the bot do?" required></textarea><select id="botKind"><option value="auto">Choose from description</option><option value="chat">Local AI chat bot</option><option value="tasks">Task tracker</option><option value="flashcards">Study flashcards</option><option value="words">Word counter</option></select><button class="primary">Create working bot</button></form>
+      <p id="botStatus" class="hint" aria-live="polite"></p><div id="botList" class="library-list"></div>
+      <p class="callout">Open the bot’s folder under <code>bots</code> and run <code>start-bot.bat</code>. Chat bots use the running Local Coding AI server. Other templates work offline.</p>
+    </section>
+    <section class="panel" id="workshop">
+      <h2>Code &amp; 3D workshop</h2>
+      <p class="sub">Draft source code and design simple 3D objects locally. Review everything before saving.</p>
+      <div class="workshop-columns">
+        <div class="model-card">
+          <h3>Code drafts</h3>
+          <form id="codeDraftForm" class="add-form">
+            <label for="codeLanguage">Language</label>
+            <select id="codeLanguage"><option value="py">Python</option><option value="js">JavaScript</option><option value="html">HTML</option><option value="css">CSS</option><option value="txt">Text</option></select>
+            <textarea id="codeRequest" rows="3" required placeholder="Describe a small program to write"></textarea>
+            <button class="primary">Ask Qwen for a draft</button>
+          </form>
+          <label for="codeEditor">Editable source</label>
+          <textarea id="codeEditor" class="source-editor" rows="12" placeholder="Your code draft appears here"></textarea>
+          <div class="actions"><input id="codeFilename" value="example.py" aria-label="Code filename"><button id="continueCode" class="secondary" type="button">Continue draft</button><button id="saveCode" class="secondary" type="button">Save to H:</button></div>
+          <p id="codeStatus" class="hint" aria-live="polite"></p>
+        </div>
+        <div class="model-card">
+          <h3>3D design</h3>
+          <p class="hint">Dimensions and positions are in millimeters. Combine boxes, spheres, cylinders, cones and toruses.</p>
+          <form id="modelDraftForm" class="add-form">
+            <textarea id="modelRequest" rows="3" required placeholder="Describe a simple 3D object"></textarea>
+            <button class="primary">Ask Qwen for a design</button>
+          </form>
+          <canvas id="modelCanvas" width="520" height="300" aria-label="Rotatable 3D model preview"></canvas>
+          <p class="hint">Drag the preview to rotate. Edit the design and update it below.</p>
+          <div class="actions"><select id="modelShape" aria-label="Starting shape"><option>box</option><option>sphere</option><option>cylinder</option><option>cone</option><option>torus</option></select><button id="modelPreset" class="secondary" type="button">Add shape</button></div>
+          <textarea id="modelEditor" class="source-editor" rows="7" aria-label="3D design JSON">{"name":"Box","parts":[{"shape":"box","size":[20,20,20],"position":[0,0,0]}]}</textarea>
+          <div class="actions"><button id="updateModel" class="secondary" type="button">Update preview</button>
+            <button id="saveObj" class="secondary" type="button">Save OBJ</button><button id="saveStl" class="secondary" type="button">Save STL</button></div>
+          <p id="modelStatus" class="hint" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="productivity">
+      <h2>Productivity studio</h2><p class="sub">Local tools for studying, planning and making things. Files stay on this device unless you choose an online lookup.</p>
+      <div class="product-grid">
+      <article class="product-tool"><h3>Lab tools</h3><p class="hint">Run reusable tools you approved in the workspace lab.</p>
+        <label for="labToolSelect">Installed tool</label><select id="labToolSelect"></select>
+        <textarea id="labToolInput" placeholder="Tool input"></textarea>
+        <button id="labToolRun" type="button" class="primary">Run tool</button><pre id="labToolResult" class="product-output" aria-live="polite"></pre>
+      </article>
+      <article class="product-tool"><h3>Tasks</h3><p class="hint">Keep a checklist on this drive.</p>
+      <form id="ptTaskForm"><input id="ptTask" placeholder="Task name" required maxlength="200"><input id="ptDue" type="date"><select id="ptTaskProject"><option value="">No project</option></select><button class="primary">Add task</button></form><div id="ptTasks"></div></article>
+      <article class="product-tool"><h3>Study calendar</h3><p class="hint">Schedule study sessions and events.</p>
+      <form id="ptEventForm"><input id="ptEvent" placeholder="Event or study session" required maxlength="200"><input id="ptDate" type="date" required><input id="ptTime" type="time"><button class="primary">Add event</button></form><div class="product-actions"><button id="ptPrev" class="secondary">‹</button><strong id="ptMonth"></strong><button id="ptNext" class="secondary">›</button></div><div id="ptCalendar" class="product-calendar"></div><div id="ptEvents"></div></article>
+      <article class="product-tool"><h3>Project planner</h3><p class="hint">Group tasks under a project.</p>
+      <form id="ptProjectForm"><input id="ptProject" placeholder="Project name" required maxlength="150"><textarea id="ptGoal" placeholder="Goal and milestones" maxlength="4000"></textarea><button class="primary">Create project</button></form><div id="ptProjects"></div></article>
+      <article class="product-tool"><h3>PDF reader</h3><p class="hint">Read text locally. Scanned pages need OCR, which is not included.</p>
+      <input id="ptPdfFile" type="file" accept=".pdf,application/pdf"><div class="product-actions"><button id="ptPdfPrev" class="secondary">‹</button><span id="ptPdfPage">No PDF</span><button id="ptPdfNext" class="secondary">›</button></div><canvas id="ptPdfCanvas" class="product-canvas" hidden></canvas><pre id="ptPdfText" class="product-output"></pre><button id="ptPdfSummary" class="primary" disabled>Summarize page with Qwen</button><p id="ptPdfResult" class="product-output" aria-live="polite"></p></article>
+      <article class="product-tool"><h3>CSV chart maker</h3><p class="hint">Load a CSV or paste data with a header row.</p>
+      <input id="ptCsvFile" type="file" accept=".csv,text/csv"><textarea id="ptCsv" placeholder="Month,Hours&#10;Jan,4&#10;Feb,7"></textarea><button id="ptCsvLoad" class="secondary">Read columns</button><div class="product-fields"><label>Labels<select id="ptLabelCol"></select></label><label>Values<select id="ptValueCol"></select></label><select id="ptChartType"><option>Bar</option><option>Line</option></select></div><button id="ptChartDraw" class="primary">Draw chart</button><div id="ptChart" class="product-chart"></div><button id="ptChartSave" class="secondary" disabled>Save SVG</button><p id="ptCsvStatus" class="hint"></p></article>
+      <article class="product-tool"><h3>File explorer</h3><p class="hint">Choose a folder to browse. Access lasts for this page session.</p>
+      <button id="ptFolder" class="primary">Choose folder</button><input id="ptFolderFallback" type="file" webkitdirectory multiple hidden><input id="ptFileSearch" placeholder="Filter filenames"><div id="ptFiles" class="product-output"></div><pre id="ptPreview" class="product-output"></pre></article>
+      <article class="product-tool"><h3>Folder backup</h3><p class="hint">Copy a chosen folder into a new timestamped folder in your chosen destination. Select H: as the destination to save there.</p>
+      <div class="product-actions"><button id="ptBackupSource" class="secondary">Choose source</button><button id="ptBackupDest" class="secondary">Choose destination</button></div><p id="ptBackupPaths" class="hint">No folders selected.</p><div class="product-actions"><button id="ptBackupStart" class="primary" disabled>Copy folder</button><button id="ptBackupStop" class="secondary" disabled>Stop</button></div><p id="ptBackupStatus" class="product-output" aria-live="polite"></p></article>
+      <article class="product-tool"><h3>Weather</h3><p class="hint">City searches and coordinates are sent to Open-Meteo when requested.</p>
+      <form id="ptWeatherForm"><input id="ptCity" placeholder="City name" required><button class="primary">Find city</button></form><select id="ptCities" hidden></select><button id="ptForecast" class="secondary" hidden>Get forecast</button><pre id="ptWeather" class="product-output"></pre></article>
+      <article class="product-tool"><h3>Dictionary</h3><p class="hint">Save your own definitions locally or look up English words online.</p>
+      <form id="ptWordForm"><input id="ptWord" placeholder="Word" required maxlength="80"><button class="primary">Look up</button></form><pre id="ptDefinition" class="product-output"></pre><textarea id="ptMeaning" placeholder="Your definition"></textarea><button id="ptWordSave" class="secondary">Save word locally</button><div id="ptWords"></div></article>
+      <article class="product-tool"><h3>Image editor</h3><p class="hint">Crop and resize a local image, then save a PNG.</p>
+      <input id="ptImageFile" type="file" accept="image/*"><div class="product-fields"><label>Crop X<input id="ptX" type="number" min="0" value="0"></label><label>Crop Y<input id="ptY" type="number" min="0" value="0"></label><label>Crop width<input id="ptW" type="number" min="1"></label><label>Crop height<input id="ptH" type="number" min="1"></label><label>Output width<input id="ptOutW" type="number" min="1"></label><label>Output height<input id="ptOutH" type="number" min="1"></label></div><div class="product-actions"><button id="ptImageApply" class="primary">Preview</button><button id="ptImageSave" class="secondary" disabled>Save PNG</button></div><canvas id="ptImageCanvas" class="product-canvas" hidden></canvas><p id="ptImageStatus" class="hint"></p></article>
+      <article class="product-tool"><h3>Code syntax checker</h3><p class="hint">Checks syntax without running your code.</p>
+      <select id="ptLanguage"><option>JavaScript</option><option>JSON</option><option>Python</option></select><textarea id="ptCode" rows="8" placeholder="Paste code"></textarea><button id="ptCheck" class="primary">Check syntax</button><pre id="ptCodeStatus" class="product-output"></pre></article>
+      </div>
+    </section>
+    <section class="panel" id="tools">
+      <h2>Assistant tools</h2><p class="sub">Use these tools directly or type a command in chat. Preferences, notes, and reminders stay on this drive.</p>
+      <div class="assistant-grid">
+        <div class="model-card"><h3>Calculator</h3><form id="calcForm" class="add-form"><input id="calcInput" placeholder="(12 + 8) / 4" required><button class="primary">Calculate</button></form></div>
+        <div class="model-card"><h3>Approved apps</h3><form id="openForm" class="add-form"><select id="approvedApp"><option value="notepad">Notepad</option><option value="calculator">Calculator</option></select><button class="primary">Open app</button></form></div>
+        <div class="model-card"><h3>Remember a preference</h3><form id="rememberForm" class="add-form"><input id="rememberInput" placeholder="I prefer short explanations" required><button class="primary">Remember</button></form><div id="rememberList" class="hint"></div></div>
+        <div class="model-card"><h3>Note or study plan</h3><form id="noteForm" class="add-form"><input id="noteTitle" placeholder="Title" required><textarea id="noteText" rows="3" placeholder="Write a note or study plan" required></textarea><button class="primary">Save note</button></form></div>
+        <div class="model-card"><h3>Generate a study plan</h3><form id="planForm" class="add-form"><input id="planTopic" placeholder="Topic to study" maxlength="120" required><button class="primary">Create and save plan</button></form><p class="hint">Qwen creates a five-day plan when ready. A basic template is saved while it is loading.</p></div>
+        <div class="model-card"><h3>Search local notes</h3><form id="localSearchForm" class="add-form"><input id="localSearchInput" placeholder="Search text" required><button class="primary">Search</button></form><label class="file-button">Import text document<input id="documentImport" type="file" accept=".txt,.md,.py,.js,.html,.css,.csv,.json"></label><div id="localResults"></div></div>
+        <div class="model-card"><h3>Timer or reminder</h3><form id="reminderForm" class="add-form"><input id="reminderText" placeholder="What should I remind you about?" required><input id="reminderMinutes" type="number" min="1" max="525600" value="5" required><label for="reminderMinutes" class="hint">Minutes from now</label><button class="primary">Set reminder</button></form><div id="reminderList" class="hint"></div></div>
+      </div>
+      <p id="assistantStatus" class="callout" aria-live="polite">Chat commands include /calc, /remember, /open, /note, /search, /remind and /wiki.</p>
+      <div class="model-card"><h3>Additional local tools</h3><p>Use these directly in chat or let Qwen select them in Plan &amp; use tools mode.</p>
+        <ul><li><code>/time</code> — current local time</li><li><code>/convert 5 km to mi</code> — unit conversion</li>
+        <li><code>/date 2026-01-01 + 7</code> — date arithmetic</li><li><code>/stats your text</code> — word and character counts</li>
+        <li><code>/sort</code> followed by lines — alphabetize text</li><li><code>/listnotes</code> — saved note titles</li>
+        <li><code>/reminders</code> — upcoming reminders</li></ul>
+          <ul><li><code>/percent 15% of 240</code> — percentages</li><li><code>/numbers 2, 5, 9</code> — number summary</li>
+          <li><code>/split 120 | 4 | 15</code> — split a bill with tip</li><li><code>/duration 3661</code> — format seconds</li>
+          <li><code>/days 2026-01-01 | 2026-01-08</code> — date difference</li><li><code>/json</code> — format JSON</li>
+          <li><code>/unique</code> — remove duplicate lines</li><li><code>/frequency</code> — word counts</li>
+          <li><code>/case upper | text</code> — change case</li><li><code>/replace old | new | text</code> — replace text</li>
+          <li><code>/readtime text</code> — reading estimate</li><li><code>/choose A | B</code> — pick an option</li></ul>
+          <p><code>/code python | describe a program</code> and <code>/design a small desk toy</code> open the workshop.</p>
+        <p class="hint">Tool sessions continue until answered or stopped. Saving, opening apps, and online searches ask for approval.</p>
+      </div>
+      <h3>Custom tool recipes</h3><p class="sub">Create named recipes and run them in chat with <code>/tool tool-name your input</code>.</p>
+      <form id="toolForm" class="add-form"><input id="toolName" placeholder="Tool name (e.g. explain tokens)" required><input id="toolDescription" placeholder="What this tool does" required><select id="toolAction"><option value="tokens">Show question tokens</option><option value="word_count">Count words</option><option value="library_search">Search local library</option><option value="code_blocks">Extract code blocks</option><option value="wiki_search">Search Wikipedia online</option><option value="web_fetch">Fetch a public HTTPS page</option><option value="trim">Clean extra whitespace</option><option value="uppercase">Convert to uppercase</option><option value="lowercase">Convert to lowercase</option></select><button class="primary">Create tool recipe</button></form>
+      <div class="callout">Recipes use fixed, reviewed actions; they cannot run arbitrary JavaScript, shell commands, or read files. You can add, name, and remove recipes here. Network tools make a GET request only after your confirmation, send no cookies, and return a short text excerpt. Some websites block browser access.</div><div id="toolList" class="library-list"></div>
+    </section>
+    <section class="panel" id="models">
+      <h2>Models &amp; training</h2><p class="sub">Load Qwen and fine-tune replacement adapters from your library. Saved replacements stay on the drive.</p>
+      <div class="model-card"><p class="eyebrow">LOCAL BASE MODEL</p><h3 id="activeModelName">Qwen2.5-0.5B-Instruct</h3><p id="activeModelInfo" class="hint">494,032,768 pretrained parameters · about 1 GB</p><button id="loadBaseModel" class="primary">Load local base model</button><p id="baseModelStatus" class="hint" aria-live="polite">Run setup-local-ai.bat once to install the runtime and model files on H:.</p></div>
+      <div class="model-card"><p class="eyebrow">MODEL STORAGE</p><h3>Qwen is the only base model</h3><p>Training saves separate adapters on H: while keeping the Qwen base intact.</p></div>
+      <div class="train-box"><h3>Train a replacement</h3><p>Fine-tune a small LoRA adapter from your library. The pretrained base stays intact; each saved replacement is stored on H: and records its parent.</p><label class="check-label"><input id="includeCorpus" type="checkbox" checked> Include downloaded Wikipedia collection</label><label class="field-label" for="trainingMinutes">Training time</label><select id="trainingMinutes"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select> <button id="trainButton" class="primary">Train replacement</button> <button id="stopTraining" class="secondary" disabled>Stop</button><p id="trainStatus" class="hint" aria-live="polite">Load the model and add library text first.</p><progress id="trainProgress" max="100" value="0"></progress></div>
+      <div class="model-card"><p class="eyebrow">REPLACEMENT CANDIDATE</p><h3 id="candidateName">No replacement ready</h3><p id="candidateInfo" class="hint">Trained adapters save under models\adapters-qwen\generations on H:.</p><button id="promoteCandidate" class="primary" disabled>Make replacement active</button><p id="trainingModelStatus" class="hint" aria-live="polite"></p></div>
+    </section>
+    <section class="panel" id="alignment">
+      <h2>Alignment and learning</h2><p class="sub">Set the behavior you want, then review it during chat. Feedback and preferences stay in this browser.</p>
+      <label class="field-label" for="rules">My rules for this assistant</label><textarea id="rules" rows="7" placeholder="Example: Ask before suggesting destructive commands. Prefer Python. Explain uncertainty and link sources."></textarea>
+      <button id="saveRules" class="primary">Save alignment rules</button><p id="ruleSaved" class="hint"></p>
+      <div class="callout"><strong>How it improves:</strong> chat uses a pretrained language model with relevant local references. Timed training updates a small LoRA adapter from your library and saves replacements on H:.</div>
+    </section>
+    <section class="panel" id="about">
+      <h2>About &amp; backup</h2><p>Run <code>start-local-ai.bat</code> and open <code>http://127.0.0.1:8765</code>. The pretrained model, Python runtime, and trained adapters stay on H:. Library entries, chat, rules, and tool recipes are saved in the app's data folder on the drive.</p>
+      <div class="model-card"><p class="eyebrow">SYSTEM STATUS</p><h3>Local service checks</h3><p>Check whether Qwen and the app’s local services are responding.</p><button id="runChecks" class="secondary" type="button">Run checks</button><div id="checkResults" class="check-results" aria-live="polite"></div></div>
+      <p>After setup, generated chat answers run locally. Internet requests happen only when you search Wikipedia or confirm a public HTTPS page-fetch tool.</p>
+      <div class="actions"><button id="exportData" class="primary">Export library and settings</button><label class="file-button">Import backup<input id="importData" type="file" accept="application/json"></label></div>
+      <p id="backupStatus" class="hint"></p><p class="hint">Seed references point to official documentation and Wikipedia’s public API. The app stores links and short original summaries, not a copied Wikipedia dump. Add an offline corpus you have rights to use if you need a fully offline reference shelf.</p>
+    </section>
+    <footer>Local files and storage · External requests only when you ask</footer>
+  </div></main></div>
+  <div id="learningBlackout" class="learning-blackout" hidden tabindex="-1" aria-label="Learning blackout. Move the mouse or press a key for controls.">
+    <div id="blackoutControls" class="blackout-controls"><span>Training is running.</span>
+      <button id="blackoutShow" class="secondary">Show app</button><button id="blackoutStop" class="secondary">Stop learning</button></div>
+  </div>
+<div id="selfScreenSaver" class="self-saver" role="dialog" aria-modal="true" aria-label="Self-talk screen saver" hidden tabindex="-1">
+  <div class="saver-orb saver-orb-a" aria-hidden="true"></div><div class="saver-orb saver-orb-b" aria-hidden="true"></div>
+  <div class="saver-controls" id="saverControls"><span>Self-talk is running</span><button id="saverShow" class="secondary">Show workspace</button><button id="saverStop" class="secondary">Stop</button></div>
+</div>
+  <script src="app.js"></script>
+  <script src="features.js"></script>
+  <script src="selftalk.js"></script>
+  <script src="learning.js"></script>
+  <script src="prompt-lab.js"></script>
+  <script src="studio.js"></script>
+  <script src="assistant-tools.js"></script>
+  <script src="agent-extra.js"></script>
+  <script src="workshop.js"></script>
+  <script src="agent-local.js"></script>
+  <script src="agent.js"></script>
+  <script src="productivity.js"></script>
+  <script src="evolution.js"></script>
+  <script src="polish.js"></script>
+</body>
+</html>
